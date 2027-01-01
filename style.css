@@ -1,18 +1,40 @@
 /* Simple Blocky Study Sheet Theme - Applied Ergonomics (DID-213) */
+/* Dark mode is DEFAULT */
 :root {
-  --bg: #f4f1ea;
-  --surface: #ffffff;
-  --ink: #111111;
-  --muted: #444444;
-  --border: 3px solid #111111;
-  --shadow: 6px 6px 0px #111111;
-  --shadow-sm: 4px 4px 0px #111111;
+  --bg: #141418;
+  --surface: #1f1f26;
+  --surface-alt: #272730;
+  --ink: #f3f1ea;
+  --muted: #b8b5ad;
+  --frame: #f3f1ea;
+  --border: 3px solid var(--frame);
+  --shadow: 6px 6px 0px #000000;
+  --shadow-sm: 4px 4px 0px #000000;
 
   --u1: #ffde59; /* Yellow */
   --u2: #7ed957; /* Green */
   --u3: #5ce1e6; /* Cyan */
   --u4: #ff914d; /* Orange */
-  --pyq: #ffd6e0; /* Soft Pink */
+  --pyq: #2f202a; /* Dark Pink/Plum surface */
+  --callout-bg: #2e2a18;
+  --pyq-ans-bg: #18181f;
+  --card-ink: #111111;
+}
+
+body.light-mode {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface-alt: #f9f7f2;
+  --ink: #111111;
+  --muted: #444444;
+  --frame: #111111;
+  --border: 3px solid var(--frame);
+  --shadow: 6px 6px 0px #111111;
+  --shadow-sm: 4px 4px 0px #111111;
+
+  --pyq: #ffd6e0;
+  --callout-bg: #fff9db;
+  --pyq-ans-bg: #f9f7f2;
 }
 
 * {
@@ -51,13 +73,41 @@ header.site-header {
 .brand-tag {
   display: inline-block;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 4px 10px;
   margin-bottom: 8px;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px 14px;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.theme-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #000000;
 }
 
 header h1 {
@@ -89,7 +139,7 @@ header p.subtitle {
 
 .back-btn:hover {
   transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #111111;
+  box-shadow: 2px 2px 0px #000000;
 }
 
 /* Home Grid: 4 Big Blocks */
@@ -110,8 +160,8 @@ a.unit-card {
   flex-direction: column;
   justify-content: space-between;
   text-decoration: none;
-  color: var(--ink);
-  border: var(--border);
+  color: var(--card-ink);
+  border: 3px solid #111111;
   box-shadow: var(--shadow);
   padding: 28px 26px;
   min-height: 230px;
@@ -120,7 +170,7 @@ a.unit-card {
 
 a.unit-card:hover {
   transform: translate(3px, 3px);
-  box-shadow: 3px 3px 0px #111111;
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .unit-card.u1 { background: var(--u1); }
@@ -157,9 +207,9 @@ a.pyq-banner-card:hover {
 .pyq-answer {
   margin-top: 10px;
   padding: 12px 14px;
-  background: #f9f7f2;
-  border: 2px solid var(--ink);
-  border-left: 6px solid #5b437a;
+  background: var(--pyq-ans-bg);
+  border: 2px solid var(--frame);
+  border-left: 6px solid #8a63c2;
   font-size: 0.94rem;
   line-height: 1.55;
 }
@@ -191,8 +241,8 @@ a.pyq-banner-card:hover {
 
 .unit-num {
   display: inline-block;
-  background: var(--ink);
-  color: #fff;
+  background: #111111;
+  color: #ffffff;
   font-weight: 900;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -220,7 +270,7 @@ a.pyq-banner-card:hover {
   font-size: 0.95rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid #111111;
   padding-top: 12px;
   display: flex;
   justify-content: space-between;
@@ -229,7 +279,8 @@ a.pyq-banner-card:hover {
 
 /* Unit Page Banner */
 .unit-banner {
-  border: var(--border);
+  color: var(--card-ink);
+  border: 3px solid #111111;
   box-shadow: var(--shadow);
   padding: 28px 28px;
   margin-bottom: 26px;
@@ -267,13 +318,13 @@ a.pyq-banner-card:hover {
   font-weight: 700;
   font-size: 0.86rem;
   padding: 6px 12px;
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0px #111111;
+  border: 2px solid var(--frame);
+  box-shadow: 3px 3px 0px #000000;
 }
 
 .jump-bar a:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
 }
 
 /* Topic Blocks */
@@ -317,9 +368,9 @@ section.topic-block li {
 
 /* Highlight Callout */
 .callout {
-  background: #fff9db;
-  border: 2px solid var(--ink);
-  border-left: 8px solid var(--ink);
+  background: var(--callout-bg);
+  border: 2px solid var(--frame);
+  border-left: 8px solid #ffde59;
   padding: 12px 16px;
   margin: 14px 0;
   font-size: 0.95rem;
@@ -338,7 +389,7 @@ table {
 }
 
 th, td {
-  border: 2px solid var(--ink);
+  border: 2px solid var(--frame);
   padding: 9px 12px;
   text-align: left;
   vertical-align: top;
@@ -346,12 +397,12 @@ th, td {
 
 th {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   font-weight: 800;
 }
 
 tr:nth-child(even) td {
-  background: #f9f7f2;
+  background: var(--surface-alt);
 }
 
 /* PYQ Section */
@@ -382,7 +433,7 @@ section.pyq-section h2 {
 .pyq-meta {
   display: inline-block;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -394,8 +445,8 @@ section.pyq-section h2 {
 .pyq-marks {
   display: inline-block;
   background: var(--u1);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  color: #111111;
+  border: 2px solid #111111;
   font-size: 0.74rem;
   font-weight: 800;
   padding: 1px 7px;
@@ -439,7 +490,7 @@ section.pyq-section h2 {
 
 .nav-btn:hover {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
 }
 
 footer.site-footer {
